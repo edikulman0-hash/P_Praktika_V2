@@ -35,7 +35,7 @@
             <h2 class="h4">Tickets</h2>
             <div class="btn-toolbar mb-2 mb-md-0">
                 <div class="btn-group mr-2">
-                    <a href="#" class="btn btn-sm btn-outline-secondary">Create new ticket</a>
+                    <a href="{{ route('admin.tickets.create', $event) }}" class="btn btn-sm btn-outline-secondary">Create new ticket</a>
                 </div>
             </div>
         </div>
@@ -63,7 +63,7 @@
             <h2 class="h4">Sessions</h2>
             <div class="btn-toolbar mb-2 mb-md-0">
                 <div class="btn-group mr-2">
-                    <a href="#" class="btn btn-sm btn-outline-secondary">Create new session</a>
+                    <a href="{{ route('admin.sessions.create', $event) }}" class="btn btn-sm btn-outline-secondary">Create new session</a>
                 </div>
             </div>
         </div>
@@ -87,7 +87,7 @@
                         {{ \Carbon\Carbon::parse($session->start)->format('H:i') }} - {{ \Carbon\Carbon::parse($session->end)->format('H:i') }}
                     </td>
                     <td>{{ ucfirst($session->type) }}</td>
-                    <td><a href="#">{{ $session->title }}</a></td>
+                    <td><a href="{{ route('admin.sessions.edit', [$event, $session]) }}">{{ $session->title }}</a></td>
                     <td class="text-nowrap">{{ $session->speaker }}</td>
                     <td class="text-nowrap">{{ $session->room->channel->name }} / {{ $session->room->name }}</td>
                 </tr>
@@ -104,7 +104,7 @@
             <h2 class="h4">Channels</h2>
             <div class="btn-toolbar mb-2 mb-md-0">
                 <div class="btn-group mr-2">
-                    <a href="#" class="btn btn-sm btn-outline-secondary">Create new channel</a>
+                    <a href="{{ route('admin.channels.create', $event) }}" class="btn btn-sm btn-outline-secondary">Create new channel</a>
                 </div>
             </div>
         </div>
@@ -134,7 +134,7 @@
             <h2 class="h4">Rooms</h2>
             <div class="btn-toolbar mb-2 mb-md-0">
                 <div class="btn-group mr-2">
-                    <a href="#" class="btn btn-sm btn-outline-secondary">Create new room</a>
+                    <a href="{{ route('admin.rooms.create', $event) }}" class="btn btn-sm btn-outline-secondary">Create new room</a>
                 </div>
             </div>
         </div>

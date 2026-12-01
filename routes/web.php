@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\ChannelController;
 use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\RoomController;
 use App\Http\Controllers\Admin\SessionController;
 use App\Http\Controllers\Admin\TicketController;
@@ -38,4 +39,7 @@ Route::middleware(['auth:organizer', 'prevent.back'])->group(function () {
     Route::post('/events/{event}/sessions', [SessionController::class, 'store'])->name('admin.sessions.store');
     Route::get('/events/{event}/sessions/{session}/edit', [SessionController::class, 'edit'])->name('admin.sessions.edit');
     Route::put('/events/{event}/sessions/{session}', [SessionController::class, 'update'])->name('admin.sessions.update');
+
+    // Reports
+    Route::get('/events/{event}/reports', [ReportController::class, 'index'])->name('admin.reports.index');
 });

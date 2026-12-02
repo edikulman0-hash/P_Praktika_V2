@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'prevent.back' => \App\Http\Middleware\PreventBackHistory::class,
+            'attendee.auth' => \App\Http\Middleware\AttendeeTokenAuth::class,
         ]);
         $middleware->redirectGuestsTo('/');
     })

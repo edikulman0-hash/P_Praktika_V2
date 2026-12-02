@@ -21,4 +21,14 @@ class Registration extends Model
     {
         return $this->belongsTo(EventTicket::class, 'ticket_id');
     }
+
+    public function sessions(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(
+            Session::class,
+            'session_registrations',
+            'registration_id',
+            'session_id'
+        );
+    }
 }

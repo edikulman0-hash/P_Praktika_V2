@@ -51,4 +51,27 @@ class EventTicket extends Model
 
         return null;
     }
+
+    public function getAvailableAttribute(): bool
+    {
+        if (empty($this->special_validity)) {
+            return true;
+        }
+
+        $validity = json_decode($this->special_validity, true);
+        if (!is_array($validity) || empty($validity['type'])) {
+            return true;
+        }
+
+        if ($validity['type'] === 'date' && !empty($validity['date'])) {
+            return now()->lte(Carbon::parse($validity['date']));
+        }
+
+        if ($validity['type'] === 'amount' && isset($validity['amount'])) {
+            $soldCount = $this->registrations_count ?? $this->registrations()->count();
+            return $soldCount < (int) $validity['amount'];
+        }
+
+        return true;
+    }
 }

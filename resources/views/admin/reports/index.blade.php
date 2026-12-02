@@ -1,5 +1,9 @@
 @extends('layouts.admin')
 
+@push('styles')
+    <link href="{{ asset('assets/css/chart.min.css') }}" rel="stylesheet">
+@endpush
+
 @section('sidebar')
     <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
         <span>{{ $event->name }}</span>
@@ -17,8 +21,6 @@
 @endsection
 
 @section('content')
-    <link href="{{ asset('assets/css/chart.min.css') }}" rel="stylesheet">
-
     <div class="border-bottom mb-3 pt-3 pb-2">
         <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center">
             <h1 class="h2">{{ $event->name }}</h1>
@@ -33,7 +35,7 @@
     </div>
 
     @if (count($labels) > 0)
-        <div style="position: relative; height: 420px; width: 100%;">
+        <div class="chart-container">
             <canvas id="roomCapacityChart"
                     data-labels='@json($labels)'
                     data-attendees='@json($attendeesData)'
@@ -42,6 +44,8 @@
     @else
         <p class="text-muted">No sessions available for this event.</p>
     @endif
-
-    <script src="{{ asset('assets/js/chart.min.js') }}"></script>
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('assets/js/chart.min.js') }}"></script>
+@endpush

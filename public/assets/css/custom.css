@@ -167,3 +167,13 @@ main {
     padding: 0.65rem 0.75rem;
     color: #212529;
 }
+
+/*
+- Report chart container
+ */
+.chart-container {
+    position: relative;
+    height: 420px;
+    width: 100%;
+}
+

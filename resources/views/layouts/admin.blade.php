@@ -6,6 +6,7 @@
     <title>Event Backend</title>
     <link href="{{ asset('assets/css/bootstrap.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/custom.css') }}" rel="stylesheet">
+    @stack('styles')
 </head>
 <body>
 @include('partials.toasts')
@@ -43,5 +44,6 @@
 </div>
 
 <script src="{{ asset('assets/js/app.js') }}"></script>
+@stack('scripts')
 </body>
 </html>
